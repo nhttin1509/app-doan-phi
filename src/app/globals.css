@@ -380,11 +380,22 @@ html, body {
 }
 
 /* Sticky First Column (Student Name) */
-.fees-table th:first-child,
+.fees-table th:first-child {
+  position: sticky;
+  left: 0;
+  z-index: 11; /* Higher than normal th's z-index (10) so month headers scroll behind it */
+  background: var(--bg-secondary);
+  min-width: 180px;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-weight: 600;
+}
+
 .fees-table td:first-child {
   position: sticky;
   left: 0;
-  z-index: 2;
+  z-index: 2; /* Higher than scrolling cells so names stay on top */
   background: var(--bg-secondary);
   min-width: 180px;
   max-width: 260px;
@@ -611,8 +622,14 @@ html, body {
     padding: 1rem;
   }
   .fees-table th, 
-.fees-table td {
+  .fees-table td {
     padding: 0.75rem 0.5rem;
+  }
+  .fees-table th:first-child,
+  .fees-table td:first-child {
+    min-width: 130px;
+    max-width: 150px;
+    font-size: 0.875rem;
   }
   .custom-checkbox {
     width: 34px;
