@@ -33,6 +33,9 @@ yarn-error.log*
 # env files (can opt-in for committing if needed)
 .env*
 
+# credentials
+doan-truong-thpt-mac-dinh-chi-*.json
+
 # vercel
 .vercel
 
