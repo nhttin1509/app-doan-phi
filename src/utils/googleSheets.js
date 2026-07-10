@@ -87,7 +87,7 @@ export async function getSheetsClient() {
 
     if (!email || !privateKey) {
       throw new Error(
-        'Missing credentials. Please place your service account JSON file in the project root or configure GOOGLE_SERVICE_ACCOUNT_EMAIL and GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY.'
+        'Missing credentials. Please configure GOOGLE_SERVICE_ACCOUNT_EMAIL and GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY on Vercel.'
       );
     }
 
@@ -98,12 +98,13 @@ export async function getSheetsClient() {
     // Replace escaped newlines with actual newlines
     cleanPrivateKey = cleanPrivateKey.replace(/\\n/g, '\n');
 
-    auth = new google.auth.JWT(
-      cleanEmail,
-      null,
-      cleanPrivateKey,
-      ['https://www.googleapis.com/auth/spreadsheets']
-    );
+    // Authenticate using the robust fromJSON parser with a constructed credential object
+    auth = google.auth.fromJSON({
+      type: 'service_account',
+      client_email: cleanEmail,
+      private_key: cleanPrivateKey,
+    });
+    auth.scopes = ['https://www.googleapis.com/auth/spreadsheets'];
   }
 
   return google.sheets({ version: 'v4', auth });
